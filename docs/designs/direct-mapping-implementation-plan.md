@@ -102,7 +102,7 @@ Direct Mapping uses the following components.
 
 | Existing component | Reuse in Direct Mapping |
 |---|---|
-| `docs/mapping.txt` | Human-readable requirements source for the seven primary and alternative concept names |
+| `docs/target_metrics.txt` | Human-readable requirements source for the seven primary and alternative concept names |
 | `filings.is_active` and `active_window_rank` | Identify the current five-annual/twelve-quarter filing window |
 | `evidence_snapshots` | Supply immutable filing-scoped evidence and payload identity |
 | `concepts` and `snapshot_concepts` | Resolve namespace-qualified concepts and snapshot-specific metadata |
@@ -168,7 +168,7 @@ retained as historical design evidence. The current runtime constants are
 
 ### 6.1 Packaged runtime rules
 
-Runtime code does not parse the numbered prose format in `docs/mapping.txt`. It is
+Runtime code does not parse the numbered prose format in `docs/target_metrics.txt`. It is
 not guaranteed to be present in an installed wheel and is easy to parse incorrectly.
 
 `src/sec_inline_financials/mapping_rules.py` contains frozen typed rule objects and
@@ -630,7 +630,7 @@ Work:
 
 - Implement frozen rule dataclasses, validation, namespace-family matching,
   canonical serialization, and hashing.
-- Transcribe only the seven Target Metric rules from `docs/mapping.txt`.
+- Transcribe only the seven Target Metric rules from `docs/target_metrics.txt`.
 
 Exit:
 

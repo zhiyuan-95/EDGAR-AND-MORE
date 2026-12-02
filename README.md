@@ -83,7 +83,7 @@ unresolved metric -> target-specific evidence packet -> LLM recommendation
 The project covers **seven metrics**: Revenue, Operating Income, Net Income,
 Total Assets, Total Liabilities, Equity, and Operating Cash Flow.
 
-[mapping.txt](docs/mapping.txt) remains the readable source list and parity benchmark.
+[target_metrics.txt](docs/target_metrics.txt) remains the readable source list and parity benchmark.
 Runtime code uses the versioned `direct-mapping-v2` rules and the
 `target-metrics-v1` definitions. Mapping is evaluated separately for each company,
 report kind, Target Metric, and exact period.

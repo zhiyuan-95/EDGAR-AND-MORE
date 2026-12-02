@@ -42,7 +42,7 @@ _Avoid_: Mapping Recommendation, inferred concept match
 
 **Direct Mapping Rule Set**:
 The frozen, versioned ordering of primary and alternative concepts used by Direct Mapping. The current `direct-mapping-v2` rules are paired with the seven `target-metrics-v1` definitions; prior versions remain audit identities.
-_Avoid_: Runtime parsing of `docs/mapping.txt`, unversioned rules
+_Avoid_: Runtime parsing of `docs/target_metrics.txt`, unversioned rules
 
 **Metric Evaluation**:
 An immutable annual or quarterly Direct Mapping run over one exact published filing/snapshot window. An unchanged window and rule identity reuse the existing evaluation.

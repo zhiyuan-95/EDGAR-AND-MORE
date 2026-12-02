@@ -116,7 +116,7 @@ Mapping runs separately for each company, Target Metric, and exact annual or qua
 
 The implemented first stage performs Direct Mapping with frozen
 `direct-mapping-v2` rules matching the seven applicable entries in
-[`docs/mapping.txt`](../mapping.txt). It evaluates annual and quarterly windows
+[`docs/target_metrics.txt`](../target_metrics.txt). It evaluates annual and quarterly windows
 independently, uses persisted `report-v2` selections, accepts the verified filing
 registrant set for entity matching, preserves reported zero, and
 stores either one exact fact link or an explicit missing result for every Target

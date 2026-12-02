@@ -1,0 +1,116 @@
+GLD EQUITY: SOURCE-BACKED LLM EVIDENCE PREVIEW
+==============================================
+
+This is a readable preview of the evidence for one unresolved target. It is
+not a serialized mapping-context-v1 request and has not been sent to an LLM.
+The production packet must be compiled and validated from the stored evidence.
+
+BEGIN PROPOSED LLM-FACING EVIDENCE
+----------------------------------
+Company: SPDR GOLD TRUST (GLD)
+Company ID: 4
+Target metric: equity (Equity)
+Target definition: target-metrics-v1; monetary; instant
+Report kind: annual
+Selected annual filings: fiscal 2021, 2022, 2023, 2024, 2025
+Direct Mapping result: missing / mapping_not_found in each selected filing
+
+Missing lineage (report year | accession | metric result | snapshot | report evaluation):
+  2021 | 0001193125-21-340496 | 387 | 68 | 68
+  2022 | 0001193125-22-291881 | 386 | 67 | 67
+  2023 | 0001437749-23-032876 | 385 | 63 | 63
+  2024 | 0001437749-24-036161 | 384 | 59 | 59
+  2025 | 0001437749-25-036305 | 383 | 55 | 55
+
+Candidate A
+  Raw concept: us-gaap:AssetsNet
+  Temporary group ID:
+    cg_7ae9c03e0c1ed21ea5148840e20e1860d4adf4f97a02b1aa66b0573bbeaa6b54
+  Scope / local name: us-gaap / AssetsNet
+  Exact property tuple, unchanged in all five selected filings:
+    data_type = {http://www.xbrl.org/2003/instance}monetaryItemType
+    period_type = instant
+    balance = debit
+    is_numeric = true
+    is_abstract = false
+  Latest company-provided English labels (2025 filing):
+    standard = "Net Assets"
+    total = "Net Assets"
+    documentation = null
+  Dimension union: none observed on this concept's facts in any of the five filings.
+  Calculation relationship, observed in all five filings:
+    AssetsNet = (1) Assets + (-1) Liabilities
+
+Candidate B
+  Raw concept: us-gaap:FairValueNetAssetLiability
+  Temporary group ID:
+    cg_664a5291f5f53bae7508b33a7bedd11a9ac9d79b258c911fac0235007d0550b6
+  Scope / local name: us-gaap / FairValueNetAssetLiability
+  Exact property tuple, unchanged in all five selected filings:
+    data_type = {http://www.xbrl.org/2003/instance}monetaryItemType
+    period_type = instant
+    balance = debit
+    is_numeric = true
+    is_abstract = false
+  Latest company-provided English labels (2025 filing):
+    standard = "Net Assets, fair value"
+    total = "Net Assets, fair value"
+    documentation = null
+  Dimension union: none observed on this concept's facts in any of the five filings.
+  Calculation relationship, observed in all five filings:
+    FairValueNetAssetLiability = (1) InvestmentOwnedAtFairValue
+                               + (1) NonInvestmentAssetsLessNonInvestmentLiabilities
+
+Candidate C
+  Raw concept: us-gaap:InvestmentOwnedAtFairValue
+  Temporary group ID:
+    cg_a76d002f33c62c1fc70afd41784d8f0aebbecfe95ccedc6fce5e5a2eccb1bdbf
+  Scope / local name: us-gaap / InvestmentOwnedAtFairValue
+  Exact property tuple, unchanged in all five selected filings:
+    data_type = {http://www.xbrl.org/2003/instance}monetaryItemType
+    period_type = instant
+    balance = debit
+    is_numeric = true
+    is_abstract = false
+  Latest company-provided English labels (2025 filing):
+    standard = "Investment, fair value"
+    total = null
+    documentation = null
+  Dimension union, observed in all five filings:
+    us-gaap:InvestmentTypeAxis=company-extension:InvestmentInGoldMember
+  Calculation relationship, observed in all five filings:
+    FairValueNetAssetLiability includes (1) InvestmentOwnedAtFairValue
+
+The three different concept names remain three distinct candidate groups even
+though their property tuples match. No dimension or formula component above is
+intermittent across these five filings, so no (1/0) or (-1/0) marker appears.
+An omitted marker or missing metric never represents a reported financial zero.
+
+END PROPOSED LLM-FACING EVIDENCE
+--------------------------------
+
+SOURCE AND VALIDATION NOTES (not part of the LLM evidence)
+---------------------------------------------------------
+- Source company report: output/GLD_annual_2021_2022_2023_2024_2025.txt;
+  also preserved in Arelle_All_Output.md in the sec insight workspace.
+- Source mapping rules: docs/target_metrics.txt. Neither primary nor alternative
+  Equity concept is present in GLD's selected annual facts.
+- Source database (read-only inspection):
+  C:/Users/johnk/SECInlineFinancials/data/evidence.sqlite3.
+  Published annual Direct Mapping evaluation ID is 7. Stored concepts, labels,
+  context dimensions, and calculation arcs were checked for snapshots
+  68, 67, 63, 59, and 55.
+- The five source namespaces for each standard concept are the 2021-01-31,
+  2022, 2023, 2024, and 2025 US-GAAP taxonomy namespaces. The 2025 labels
+  came from GLD's retained-original filing label linkbase. The gold member
+  came from a retained-original GLD schema in each filing.
+- The formulas above combine the same component relationships for readability.
+  Stored extended-link role URIs differ by filing; mapping-context-v1 would
+  keep distinct role-scoped formula entries rather than claim one base set.
+- Current blocking gap: every stored calculation arc has a null
+  link_namespace_uri and link_local_name, including the arcs cited here.
+  The approved mapping-context-v1 design requires both expanded link QName
+  fields. Its compiler must return calculation_base_set_identity_unavailable
+  for this target and make no provider call until the source evidence or
+  approved rule is repaired. This preview must not be sent as a valid packet.
+- No LLM recommendation, accepted mapping, or metric value was created.
