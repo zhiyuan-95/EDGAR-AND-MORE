@@ -465,15 +465,19 @@ an HTTP 503 while fetching an HTTPS `.xsd` filing extension taxonomy below
 to three additional attempts after 1, 2, and 4 seconds. Other hosts, resources,
 and status codes are not retried.
 
+## LLM concept evidence
+
+The backend can now build temporary evidence for missing metrics after Direct Mapping, conservatively screen proven breakdowns, and validate an advisory recommendation or abstention. Start with the [offline real-filing trial and API guide](docs/llm_evidence_guide.md). No live provider is enabled by default.
+
 ## Verification
 
 Offline tests, formatting, linting, and strict type checking:
 
 ```powershell
-uv run --no-sync pytest -q
-uv run --no-sync ruff check src tests
-uv run --no-sync ruff format --check src tests
-uv run --no-sync mypy src
+uv run --no-sync python -m pytest -q
+uv run --no-sync ruff check src tests examples
+uv run --no-sync ruff format --check src tests examples
+uv run --no-sync python -m mypy src
 ```
 
 The active automated suite covers evidence storage and migrations, ingestion and
@@ -487,7 +491,8 @@ do not prove a future new-accession refresh or the SEC's full EFM validation sui
 
 ## Next implementation step
 
-Proceed to Milestone 3 evidence-backed LLM Mapping Recommendations and human
-review. A separate live acceptance should still exercise an ingestion update that
-discovers a genuinely new accession. Model/provider choices, recommendation
-validation, API contracts, and frontend implementation remain open decisions.
+Configure and verify a live recommendation provider, then design candidate discovery
+and durable human review/accepted mapping reuse. The temporary compiler, conservative
+screening, injected provider boundary, local output validation and offline trial
+are implemented. Live model quality and frontend integration remain unverified.
+A separate live acceptance should still exercise ingestion of a genuinely new accession.

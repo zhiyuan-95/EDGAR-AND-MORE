@@ -77,7 +77,7 @@ def build_extraction_profile(transform_plugin: Path) -> ExtractionProfile:
     revision = hashlib.sha256(canonical_json(hashes).encode()).hexdigest()[:16]
     return ExtractionProfile(
         application_version=application_version,
-        extractor_version="evidence-extractor-v3",
+        extractor_version="evidence-extractor-v4",
         arelle_version=arelle_version,
         validation_options=(
             ("validate", "true"),
@@ -897,7 +897,7 @@ def _detach_calculations(
                 raise ExtractionError("Calculation relationship has an unresolved endpoint.")
             concepts[parent_key] = parent
             concepts[child_key] = child
-            link_qname = getattr(getattr(relationship, "modelLink", None), "qname", None)
+            link_qname = getattr(relationship, "linkQname", None)
             arc_qname = getattr(relationship, "qname", None)
             link_namespace, link_local_name, _link_display = _expanded_name(link_qname)
             arc_namespace, arc_local_name, _arc_display = _expanded_name(arc_qname)

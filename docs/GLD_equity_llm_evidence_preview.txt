@@ -88,29 +88,3 @@ An omitted marker or missing metric never represents a reported financial zero.
 
 END PROPOSED LLM-FACING EVIDENCE
 --------------------------------
-
-SOURCE AND VALIDATION NOTES (not part of the LLM evidence)
----------------------------------------------------------
-- Source company report: output/GLD_annual_2021_2022_2023_2024_2025.txt;
-  also preserved in Arelle_All_Output.md in the sec insight workspace.
-- Source mapping rules: docs/target_metrics.txt. Neither primary nor alternative
-  Equity concept is present in GLD's selected annual facts.
-- Source database (read-only inspection):
-  C:/Users/johnk/SECInlineFinancials/data/evidence.sqlite3.
-  Published annual Direct Mapping evaluation ID is 7. Stored concepts, labels,
-  context dimensions, and calculation arcs were checked for snapshots
-  68, 67, 63, 59, and 55.
-- The five source namespaces for each standard concept are the 2021-01-31,
-  2022, 2023, 2024, and 2025 US-GAAP taxonomy namespaces. The 2025 labels
-  came from GLD's retained-original filing label linkbase. The gold member
-  came from a retained-original GLD schema in each filing.
-- The formulas above combine the same component relationships for readability.
-  Stored extended-link role URIs differ by filing; mapping-context-v1 would
-  keep distinct role-scoped formula entries rather than claim one base set.
-- Current blocking gap: every stored calculation arc has a null
-  link_namespace_uri and link_local_name, including the arcs cited here.
-  The approved mapping-context-v1 design requires both expanded link QName
-  fields. Its compiler must return calculation_base_set_identity_unavailable
-  for this target and make no provider call until the source evidence or
-  approved rule is repaired. This preview must not be sent as a valid packet.
-- No LLM recommendation, accepted mapping, or metric value was created.

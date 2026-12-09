@@ -74,6 +74,22 @@ class DirectMappingService:
             quarterly_error=errors["quarterly"],
         )
 
+    def evaluate_report_kind(self, ticker: str, report_kind: ReportKind) -> MetricEvaluationRef:
+        """Publish one complete selected window without inspecting the other kind."""
+        if report_kind not in ("annual", "quarterly"):
+            raise MappingInputError("report_kind must be annual or quarterly.")
+        self._store.initialize()
+        if self._store.get_company_state(ticker) is None:
+            raise MappingInputError(f"No stored company data found for {ticker.strip().upper()}.")
+        inputs = self._store.list_mapping_inputs(ticker, report_kind, REPORT_RULE_VERSION)
+        expected = 5 if report_kind == "annual" else 12
+        if len(inputs) != expected:
+            raise MappingInputError(
+                f"Direct Mapping requires {expected} active {report_kind} filings; "
+                f"found {len(inputs)}."
+            )
+        return self._evaluate_kind(ticker, report_kind, inputs)
+
     def _evaluate_kind(
         self,
         ticker: str,
