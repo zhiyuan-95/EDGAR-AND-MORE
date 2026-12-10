@@ -74,7 +74,9 @@ def _policy(
     return vetted, {gid for gid, disposition in intents.items() if disposition == "screenable"}
 
 
-def _positive_cycle(index: EvidenceIndex, sid: int, start: str, network: tuple[str, ...]) -> bool:
+def _calculation_cycle(
+    index: EvidenceIndex, sid: int, start: str, network: tuple[str, ...]
+) -> bool:
     """Check the complete same-snapshot base set, independently of omission policy."""
     snapshot = index.snapshots[sid]
     outgoing: dict[str, list[CalculationRelationshipRecord]] = {}
@@ -97,14 +99,6 @@ def _positive_cycle(index: EvidenceIndex, sid: int, start: str, network: tuple[s
             continue
         visited.add(parent)
         for arc in outgoing.get(parent, []):
-            weight = decimal_text(
-                arc.exact_weight_text,
-                "exact_weight_text",
-                snapshot.binding.accession,
-                arc.source_locator,
-            )
-            if Decimal(weight) <= 0:
-                continue
             if arc.child_concept_key == start:
                 return True
             pending.append(arc.child_concept_key)
@@ -153,7 +147,7 @@ def _proof(index: EvidenceIndex, component: Group, broader: Group) -> list[JsonO
                     network = base_key(arc)
                     cycle_key = (sid, arc.child_concept_key, network)
                     if cycle_key not in cycle_checks:
-                        cycle_checks[cycle_key] = _positive_cycle(
+                        cycle_checks[cycle_key] = _calculation_cycle(
                             index, sid, arc.child_concept_key, network
                         )
                     if cycle_checks[cycle_key]:

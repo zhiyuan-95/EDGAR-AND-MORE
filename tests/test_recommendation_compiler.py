@@ -554,7 +554,7 @@ def test_typed_dimension_union_retains_hash_and_source_provenance():
 # fails_when=a protected or non-screenable peer hides a reciprocal or indirect cycle;
 # why_new=the earlier cycle fixture marks both peers screenable; seam=none;
 # no_claim=unobserved or cross-base-set relationships establish a cycle.
-@pytest.mark.parametrize("cycle", ["reciprocal", "indirect", "negative", "other_role"])
+@pytest.mark.parametrize("cycle", ["reciprocal", "indirect", "negative", "zero", "other_role"])
 def test_cycle_retention_does_not_depend_on_peer_intent(cycle):
     s = snapshot(dimension=False)
     b = s.bundle
@@ -564,7 +564,7 @@ def test_cycle_retention_does_not_depend_on_peer_intent(cycle):
         parent_concept_key=b.concepts[1].key,
         child_concept_key=b.concepts[0].key,
         relationship_order=3,
-        exact_weight_text="-1" if cycle == "negative" else "1",
+        exact_weight_text="-1" if cycle == "negative" else "0" if cycle == "zero" else "1",
         role_uri="https://example.test/other-role" if cycle == "other_role" else arc.role_uri,
     )
     extra = [reverse]
@@ -585,7 +585,7 @@ def test_cycle_retention_does_not_depend_on_peer_intent(cycle):
         ),
     )
     result = compile_case((s,))
-    if cycle in {"reciprocal", "indirect"}:
+    if cycle != "other_role":
         assert len(result.retained_group_ids) == 3 and not result.omissions
     else:
         assert len(result.retained_group_ids) == 2 and len(result.omissions) == 1
