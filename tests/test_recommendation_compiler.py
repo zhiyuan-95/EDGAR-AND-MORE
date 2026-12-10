@@ -589,3 +589,69 @@ def test_cycle_retention_does_not_depend_on_peer_intent(cycle):
         assert len(result.retained_group_ids) == 3 and not result.omissions
     else:
         assert len(result.retained_group_ids) == 2 and len(result.omissions) == 1
+
+
+# Value: protects=all traversed calculation weights obey bounded numeric input rules;
+# fails_when=an internal non-candidate edge bypasses validation and reaches a model packet;
+# why_new=existing bad-weight fixtures are adjacent to selectable candidates; seam=none;
+# no_claim=live taxonomy validation or model quality.
+@pytest.mark.parametrize("closed", [False, True])
+@pytest.mark.parametrize(
+    "weight,code",
+    [
+        ("NaN", "calculation_numeric_invalid"),
+        ("bad", "calculation_numeric_invalid"),
+        ("1e513", "calculation_numeric_out_of_bounds"),
+    ],
+)
+def test_internal_non_candidate_traversal_weight_must_be_valid(closed, weight, code):
+    s = snapshot(dimension=False)
+    b = s.bundle
+    intermediates = tuple(
+        replace(
+            b.concepts[0],
+            key="{" + b.concepts[0].namespace_uri + "}" + name,
+            local_name=name,
+            display_qname="company:" + name,
+        )
+        for name in ("IntermediateA", "IntermediateB")
+    )
+    arc = b.calculation_relationships[0]
+    extra = [
+        replace(
+            arc,
+            parent_concept_key=b.concepts[1].key,
+            child_concept_key=intermediates[0].key,
+            relationship_order=3,
+        ),
+        replace(
+            arc,
+            parent_concept_key=intermediates[0].key,
+            child_concept_key=intermediates[1].key,
+            exact_weight_text=weight,
+            relationship_order=4,
+        ),
+    ]
+    if closed:
+        extra.append(
+            replace(
+                arc,
+                parent_concept_key=intermediates[1].key,
+                child_concept_key=b.concepts[0].key,
+                relationship_order=5,
+            )
+        )
+    s = altered(
+        s,
+        concepts=(*b.concepts, *intermediates),
+        calculation_relationships=(*b.calculation_relationships, *extra),
+        calculation_networks=(
+            replace(
+                b.calculation_networks[0],
+                relationship_count=len(b.calculation_relationships) + len(extra),
+            ),
+            b.calculation_networks[1],
+        ),
+    )
+    with pytest.raises(ContextBuildError, match=code):
+        compile_case((s,))

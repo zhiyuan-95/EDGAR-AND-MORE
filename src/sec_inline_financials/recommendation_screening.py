@@ -99,6 +99,12 @@ def _calculation_cycle(
             continue
         visited.add(parent)
         for arc in outgoing.get(parent, []):
+            decimal_text(
+                arc.exact_weight_text,
+                "exact_weight_text",
+                snapshot.binding.accession,
+                arc.source_locator,
+            )
             if arc.child_concept_key == start:
                 return True
             pending.append(arc.child_concept_key)
