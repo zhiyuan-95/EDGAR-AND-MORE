@@ -5,9 +5,9 @@
 ![Core class diagram](diagrams/sec-inline-financials-architecture.svg)
 
 Source and rendered files:
-- [Mermaid source](..\diagrams\sec-inline-financials-architecture.mmd)
-- [Class SVG](../diagrams/sec-inline-financials-architecture.svg)
-- [Class PNG](../diagrams/sec-inline-financials-architecture.png)
+- [Mermaid source](diagrams/sec-inline-financials-architecture.mmd)
+- [Class SVG](diagrams/sec-inline-financials-architecture.svg)
+- [Class PNG](diagrams/sec-inline-financials-architecture.png)
 The architecture is a local evidence pipeline. Command-line entry points call  
 
 application services. Those services own all SEC, Arelle, SQLite, and filesystem  
@@ -144,17 +144,17 @@ current/no-update scans, while leaving the explicit mapping CLI available when
 an operator wants to rebuild or validate a complete stored window.
 ## Planned extension boundary
 
-The blueprint plans a local backend API, browser frontend, and LLM-assisted mapping  
-
-recommendations. Those layers should consume the existing bounded `EvidenceStore`  
-
-read interfaces and immutable mapping inputs. They must not bypass publication  
-
-pointers, invent metric values, or treat model output as approved mapping policy.
+The importable temporary compiler and advisory recommendation service are
+implemented after Direct Mapping, using explicit caller-supplied candidates and an
+injected provider. See the [backend guide](llm_evidence_guide.md) for these seams;
+the diagram above shows the earlier core pipeline. Live-provider verification, a
+local HTTP API, browser frontend, and durable human mapping review remain planned.
+Those layers must consume bounded `EvidenceStore` reads and immutable mapping
+inputs, preserve publication checks, and keep model output advisory.
 
 ## Related documents
 
 - [Software Design Description](software-design-description.md)
 - [UML](uml.md)
 - [Evidence storage design](designs/evidence-storage.md)
-- [Ingestion and update design](designs/ingestAndUpdate.txt)
+- [Ingestion and update design](designs/ingestAndUpdate.md)

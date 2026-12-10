@@ -6,9 +6,10 @@ retains filing resources in a content-addressed archive, and stores complete
 detached filing evidence plus narrative sections in SQLite.
 
 Direct Mapping for seven financial metrics is implemented over stored evidence.
-The next product layers are evidence-backed LLM recommendations for unresolved
-metrics and a local frontend with evidence downloads and mapping review.
-[project proposal](docs/designs/project_proposal.txt) is the current blueprint.
+The importable backend now prepares temporary evidence and checks advisory
+recommendations for unresolved metrics. Live-provider verification and a local
+frontend with evidence downloads and durable mapping review remain later layers.
+[project proposal](docs/designs/project_proposal.md) is the current blueprint.
 
 ## Current status
 
@@ -19,7 +20,8 @@ metrics and a local frontend with evidence downloads and mapping review.
 | Stored narrative-section inspection from retained filing artifacts | Implemented; interactive script |
 | Durable filing-resource archive and relational evidence storage | Implemented; live 5/12 windows verified |
 | Versioned Direct Mapping for seven metrics | Implemented; stored AAPL 5/12 acceptance verified |
-| Broader concept discovery, LLM packets, and recommendation checks | Planned |
+| Temporary LLM packets and local recommendation checks | Implemented; injected provider, offline validation |
+| Broader concept discovery and durable mapping review | Planned |
 | On-demand filing refresh and historical evidence retention | Implemented; new-accession live acceptance remains |
 | Frontend and evidence downloads | Planned |
 
@@ -35,8 +37,8 @@ The evidence-ingestion path detaches every Arelle-exposed observation, stores li
 evidence in SQLite, and retains loaded filing resources in an immutable
 content-addressed archive. Direct Mapping uses exact published snapshot bindings,
 persists immutable annual and quarterly evaluations, and refreshes or reuses them
-after filing-window updates. LLM integration and the frontend remain later
-milestones.
+after filing-window updates. Live-provider verification and the frontend remain
+later milestones.
 
 The same filing snapshot also stores normalized narrative sections from the retained
 primary document. For a 10-K these are Items 1, 1A, 3, 7, 7A, and 8. For a 10-Q
@@ -49,20 +51,20 @@ Ingestion and update workflows do not generate reports automatically.
 
 ## Documentation
 
-- [Project blueprint](docs/designs/project_proposal.txt): implemented foundation,
+- [Architecture](docs/architecture.md), [UML](docs/uml.md), and [Software Design Description](docs/software-design-description.md): core pipeline views and dated baseline.
+- [Approved LLM evidence design](docs/designs/llm-company-concept-evidence-context.md) and [implementation plan](docs/designs/llm-company-concept-evidence-autoplan.md): frozen temporary-evidence contracts and review decisions.
+- [Project blueprint](docs/designs/project_proposal.md): implemented foundation,
   planned product layers, milestones, and completion criteria.
-- [Ingestion and update design](docs/designs/ingestAndUpdate.txt): refresh decisions,
+- [Ingestion and update design](docs/designs/ingestAndUpdate.md): refresh decisions,
   Arelle processing, snapshot storage, failure behavior, and status semantics.
 - [Evidence-storage design](docs/designs/evidence-storage.md): detailed evidence,
   schema, artifact, replay, and integrity contracts.
-- [Evidence-storage runbook](docs/evidence_storage_runbook.md): commands, runtime
-  paths, audits, recovery, backup, and verification.
 - [Direct Mapping design and implementation record](docs/designs/direct-mapping-implementation-plan.md):
   rules, resolver, persistence, refresh integration, CLI, and current verification
   boundary.
 - [Verified CIK lineage implementation plan](docs/designs/cik-lineage-ingestion-implementation-plan.md):
   historical broader proposal and acceptance design. The implemented operator-verified
-  lineage workflow is documented in the runbook and ingestion design.
+  lineage workflow is documented in the ingestion design.
 - [Interactive frontend prototype](docs/analyst_dashboard_wireframe.html) and
   [static preview](docs/analyst_dashboard_wireframe.png): demo-only one-page,
   single-company metric-lineage and filing-download selector; local API integration
@@ -75,9 +77,12 @@ Implemented:
 SEC filings -> Arelle extraction -> retained files + SQLite evidence
     -> report-v2 classification -> Direct Mapping -> published metric evaluations
 
+Importable backend (explicit caller, injected provider):
+unresolved metric -> target-specific evidence packet -> advisory LLM response
+    -> deterministic structure and evidence-ID checks
+
 Planned:
-unresolved metric -> target-specific evidence packet -> LLM recommendation
-    -> deterministic checks + human review -> local frontend and downloads
+verified live provider -> durable human review -> local frontend and downloads
 ```
 
 The project covers **seven metrics**: Revenue, Operating Income, Net Income,
@@ -101,18 +106,19 @@ legal name; any remaining business dimensions stay dimensional. The prior
   `mapping_not_found` or `no_selectable_fact_for_period`.
 - Keep prior published evaluations when new evidence is incomplete or mapping fails;
   readers expose the prior evaluation as stale when its window no longer matches.
-- The planned recommendation layer will retrieve target-specific stored evidence
-  when Direct Mapping cannot populate a metric.
+- The importable recommendation service retrieves target-specific stored evidence
+  for metrics Direct Mapping leaves missing; the caller supplies candidates.
 - Dimensional-only, conflict, and unsupported-period details already remain in the
-  stored resolution trace. Recommendation and pending-review states are not yet
-  implemented.
+  stored resolution trace. Advisory recommendation/abstention results are transient;
+  durable pending-review states remain planned.
 - The planned review workflow will require user approval before a recommendation can
   become an accepted mapping.
 
 ## Storage and evidence retention
 
 The application uses **one SQLite evidence store plus retained file artifacts**.
-JSON/JSONL will supply later model packets and downloads. SQLite remains the
+Canonical JSON supplies temporary model packets; durable packet/response storage
+and downloads remain planned. SQLite remains the
 structured source of truth for this local, single-user application.
 
 Preserve all three layers: original filings/resources, Arelle-processed financial
@@ -123,14 +129,14 @@ records. Store the required 10-K/10-Q narrative items in `filing_sections`, link
 to the retained primary source document. Persist structured extraction before TXT
 rendering, using permanent IDs separate from report-local E/D/R references.
 
-The planned recommendation layer will build packets by company, metric, exact
-period, selected accession, and extraction version. Its design must retain relevant
-facts, dimensions, conflicts, grouped calculation relationships, checks, and
-retrieval-coverage information. A declared calculation relationship does not by
+The temporary recommendation compiler builds packets for exact company/report-kind
+evaluations using caller-supplied candidates and selected snapshot identities. It
+retains relevant facts, dimensions, conflicts, grouped calculation relationships,
+checks, and retrieval-coverage information. A declared calculation relationship does not by
 itself prove that the values reconcile.
 
-Exact model packet bytes, model responses, and acceptance decisions are planned,
-not current storage tables. Existing evidence remains available across ingestion
+Durable storage of exact model packet bytes, model responses, and acceptance
+decisions remains planned; temporary packets and advisory results have no storage tables. Existing evidence remains available across ingestion
 and refresh so that later packets and downloads can be reproducible. A TXT report
 is retained only when the project owner explicitly generates one; report generation
 is separate from ingestion and updates.
@@ -164,9 +170,8 @@ history pruning is not implemented; deletion remains an explicit, preview-first
 company purge, and referenced or shared artifacts are preserved. The purge also
 removes a compressed text payload only after no retained fact references it.
 
-See the [evidence-storage design](docs/designs/evidence-storage.md) and
-[storage runbook](docs/evidence_storage_runbook.md) for the implemented interface,
-runtime layout, audit, backup, and recovery procedures.
+See the [evidence-storage design](docs/designs/evidence-storage.md) for the
+implemented interface, runtime layout, audit, backup, and recovery contracts.
 
 ## Set up
 

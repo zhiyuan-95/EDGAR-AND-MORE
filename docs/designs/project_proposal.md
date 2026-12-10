@@ -2,7 +2,7 @@
 
 **Audience:** Project owner  
 **Application model:** Local, single-user application  
-**Status:** Current blueprint; evidence storage, on-demand refresh, and Direct Mapping implemented; recommendations and production frontend planned
+**Status:** Current blueprint; evidence storage, on-demand refresh, Direct Mapping, and transient advisory recommendation backend implemented; live-provider verification, durable review, and production frontend planned
 
 ## 1. Project objective and scope
 
@@ -125,9 +125,10 @@ Metric and period.
 The [Direct Mapping design and implementation record](direct-mapping-implementation-plan.md)
 defines concept precedence, missing classifications, lineage, persistence,
 publication, and refresh behavior. When Direct Mapping cannot populate a metric,
-the planned next stage will retrieve relevant stored evidence and request an LLM
-Mapping Recommendation. Recommendations and their approval/rejection workflow are
-not implemented in the current checkout.
+the importable backend can compile temporary evidence from caller-supplied
+candidates and validate an advisory recommendation through an injected provider.
+See the [backend guide](../llm_evidence_guide.md). Live-provider verification and
+the durable approval/rejection workflow remain planned.
 
 ### 3.3 Update mechanism
 
@@ -142,7 +143,7 @@ Updates occur through local application use rather than a background schedule.
 - Earlier evidence and mapping decisions remain retained for traceability.
 - Ingestion and updates do not generate TXT inspection reports.
 
-Current transaction, retry, snapshot-versioning, active-window, and fallback rules are defined in `ingestAndUpdate.txt` and `evidence-storage.md`. Direct Mapping publication and stale-result rules are defined in `direct-mapping-implementation-plan.md`. Mapping Recommendation invalidation remains a Milestone 3 design concern.
+Current transaction, retry, snapshot-versioning, active-window, and fallback rules are defined in [ingestAndUpdate.md](ingestAndUpdate.md) and [evidence-storage.md](evidence-storage.md). Direct Mapping publication and stale-result rules are defined in `direct-mapping-implementation-plan.md`. Mapping Recommendation invalidation remains a Milestone 3 design concern.
 
 ### 3.4 Frontend
 
@@ -217,9 +218,9 @@ Versioned `direct-mapping-v2` period-by-period rules evaluate the seven Target M
 
 This milestone proves that all seven metrics are evaluated for every supported period, a complete 5/12 window yields 119 results, zero remains reported, unchanged inputs are idempotent, and mapping never contacts the SEC, opens Arelle, calls an LLM, or generates reports.
 
-### Milestone 3: LLM recommendations and human review — planned next
+### Milestone 3: LLM recommendations and human review — backend increment implemented; full workflow planned
 
-Build target-specific evidence retrieval, store exact model requests and responses, and support approval or rejection of Mapping Recommendations.
+The transient target-specific evidence compiler, conservative screening, injected provider boundary, and local response validation are implemented and verified offline. Next, verify a live provider, store exact model requests and responses, and support approval or rejection of Mapping Recommendations.
 
 This milestone proves that each recommendation is reproducible, cites retained evidence, and cannot become an accepted mapping without user approval.
 

@@ -5,9 +5,9 @@
 ![Core class diagram](diagrams/sec-inline-financials-class.svg)
 
 Source and rendered files:
-- [Mermaid source](..\diagrams\sec-inline-financials-class.mmd)
-- [Class SVG](../diagrams/sec-inline-financials-class.svg)
-- [Class PNG](../diagrams/sec-inline-financials-class.png)
+- [Mermaid source](diagrams/sec-inline-financials-class.mmd)
+- [Class SVG](diagrams/sec-inline-financials-class.svg)
+- [Class PNG](diagrams/sec-inline-financials-class.png)
 
 The diagram focuses on stable service and aggregate boundaries rather than every
 record type in the 3,000-line persistence module.
@@ -35,9 +35,9 @@ Key relationships:
 
 Source and rendered files:
 
-- [Mermaid sequence source](../diagrams/sec-inline-financials-ingest-sequence.mmd)
-- [Sequence SVG](../diagrams/sec-inline-financials-ingest-sequence.svg)
-- [Sequence PNG](../diagrams/sec-inline-financials-ingest-sequence.png)
+- [Mermaid sequence source](diagrams/sec-inline-financials-ingest-sequence.mmd)
+- [Sequence SVG](diagrams/sec-inline-financials-ingest-sequence.svg)
+- [Sequence PNG](diagrams/sec-inline-financials-ingest-sequence.png)
 
 The sequence shows three important branches:
 

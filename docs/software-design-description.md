@@ -10,11 +10,13 @@
 | Runtime | Python 3.10+, Arelle 2.41.x, SQLite |
 | Verification | 134 offline tests passed on 2026-10-13 |
 
-This document describes the implemented local SEC/XBRL evidence pipeline in the
-current working tree. The stored-company scanner and post-purge SQLite compaction
+This document describes the implemented local SEC/XBRL evidence pipeline at the
+2026-10-13 baseline above. The stored-company scanner and post-purge SQLite compaction
 are present as uncommitted working-tree changes at this baseline. Planned LLM,
 HTTP API, and browser-frontend layers are identified explicitly and are not
-described as implemented.
+described as implemented at that baseline. The later importable temporary-evidence
+compiler and advisory service are documented in the [backend guide](llm_evidence_guide.md);
+live-provider verification and durable human review remain pending.
 
 ## 2. Purpose and scope
 
@@ -443,9 +445,8 @@ accession path, or production behavior for every filer.
 
 - [Architecture](architecture.md)
 - [UML](uml.md)
-- [Project blueprint](designs/project_proposal.txt)
-- [Ingestion and update design](designs/ingestAndUpdate.txt)
+- [Project blueprint](designs/project_proposal.md)
+- [Ingestion and update design](designs/ingestAndUpdate.md)
 - [Evidence storage design](designs/evidence-storage.md)
-- [Evidence storage runbook](evidence_storage_runbook.md)
 - [Direct Mapping design](designs/direct-mapping-implementation-plan.md)
 
